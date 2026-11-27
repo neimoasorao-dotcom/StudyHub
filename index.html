@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>StudyHub — 勉強記録・復習・提出物</title>
+  <meta name="description" content="勉強記録・忘却曲線復習・提出物管理を1つに統合した学習管理PWA">
+  <meta name="theme-color" content="#2563eb">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="StudyHub">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <div id="ios-install-banner" class="ios-banner hidden" role="region" aria-label="ホーム画面追加の案内">
+    <div class="ios-banner-text">
+      <strong>データ保護のおすすめ:</strong> Safariの共有ボタンから<strong>「ホーム画面に追加」</strong>して使うと、7日間の自動データ削除を防ぎ、全画面で快適に起動できます。
+    </div>
+    <button id="ios-banner-close" class="icon-btn" type="button" aria-label="閉じる">✕</button>
+  </div>
+
+  <div class="app-shell">
+    <!-- PC Left Sidebar -->
+    <aside id="pc-sidebar" class="pc-sidebar" aria-label="メインナビゲーション">
+      <div class="sidebar-brand">
+        <div class="brand-logo" aria-hidden="true">S</div>
+        <div>
+          <div class="brand-title">StudyHub</div>
+          <div id="sidebar-sync-badge" class="sync-badge sync-local">ローカル保存</div>
+        </div>
+      </div>
+
+      <nav id="sidebar-nav" class="sidebar-nav">
+        <button class="nav-item active" data-tab="today" type="button">
+          <span class="nav-icon" aria-hidden="true">☀️</span>
+          <span>今日</span>
+        </button>
+        <button class="nav-item" data-tab="assignments" type="button">
+          <span class="nav-icon" aria-hidden="true">📋</span>
+          <span>提出物</span>
+          <span id="sidebar-badge-assignments" class="nav-count hidden">0</span>
+        </button>
+        <button class="nav-item" data-tab="history" type="button">
+          <span class="nav-icon" aria-hidden="true">📊</span>
+          <span>記録・履歴</span>
+        </button>
+        <button class="nav-item" data-tab="settings" type="button">
+          <span class="nav-icon" aria-hidden="true">⚙️</span>
+          <span>設定・データ</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button id="sidebar-add-assignment-btn" class="btn btn-secondary btn-block" type="button">
+          ＋ 提出物を追加
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-wrapper">
+      <header id="mobile-header" class="top-header">
+        <div class="header-left">
+          <h1 id="header-title" class="header-title">今日</h1>
+          <span id="header-date" class="header-date"></span>
+        </div>
+        <div class="header-right">
+          <span id="header-sync-badge" class="sync-badge sync-local">ローカル保存</span>
+        </div>
+      </header>
+
+      <main id="main-content" class="main-content">
+        <section id="view-today" class="tab-view active" aria-label="今日">
+          <div class="today-grid">
+            <div id="today-main-col" class="today-main-col"></div>
+            <aside id="today-quick-panel" class="today-quick-panel" aria-label="クイック記録"></aside>
+          </div>
+        </section>
+
+        <section id="view-assignments" class="tab-view" aria-label="提出物"></section>
+        <section id="view-history" class="tab-view" aria-label="記録・履歴"></section>
+        <section id="view-settings" class="tab-view" aria-label="設定・データ"></section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Mobile Floating Action Button -->
+  <button id="fab-add" class="fab" type="button" aria-label="記録または提出物を追加">＋</button>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav id="mobile-bottom-nav" class="bottom-nav" aria-label="モバイルナビゲーション">
+    <button class="bottom-nav-item active" data-tab="today" type="button">
+      <span class="bottom-nav-icon" aria-hidden="true">☀️</span>
+      <span class="bottom-nav-label">今日</span>
+    </button>
+    <button class="bottom-nav-item" data-tab="assignments" type="button">
+      <span class="bottom-nav-icon" aria-hidden="true">📋</span>
+      <span class="bottom-nav-label">提出物</span>
+      <span id="mobile-badge-assignments" class="bottom-nav-dot hidden"></span>
+    </button>
+    <button class="bottom-nav-item" data-tab="history" type="button">
+      <span class="bottom-nav-icon" aria-hidden="true">📊</span>
+      <span class="bottom-nav-label">履歴</span>
+    </button>
+    <button class="bottom-nav-item" data-tab="settings" type="button">
+      <span class="bottom-nav-icon" aria-hidden="true">⚙️</span>
+      <span class="bottom-nav-label">設定</span>
+    </button>
+  </nav>
+
+  <!-- Shared Modal -->
+  <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div id="modal-container" class="modal-container">
+      <div id="modal-content" class="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
